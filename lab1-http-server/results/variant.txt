@@ -1,0 +1,45 @@
+GET /
+HTTP 200 OK
+Привет, мир!
+
+GET /api/info
+HTTP 200 OK
+{"server": "Node", "port": 40259}
+
+GET /api/books
+HTTP 200 OK
+[{"id": 1, "title": "Капитанская дочка", "genre": "Повесть"}]
+
+GET /api/genres
+HTTP 200 OK
+["Повесть", "Роман"]
+
+GET /api/products
+HTTP 200 OK
+[{"id": 1, "name": "Клавиатура", "price": 1800, "brandId": 1}, {"id": 2, "name": "Мышь", "price": 950, "brandId": 2}]
+
+GET /api/brands
+HTTP 200 OK
+[{"id": 1, "name": "Vector"}, {"id": 2, "name": "Nord"}]
+
+GET /api/products/1
+HTTP 200 OK
+{"id": 1, "name": "Клавиатура", "price": 1800, "brandId": 1}
+
+GET /api/products/999
+HTTP 404 Not Found
+{"error": "Not Found"}
+
+GET /api/products/abc
+HTTP 400 Bad Request
+{"error": "ID должен быть положительным целым числом"}
+
+GET /missing
+HTTP 404 Not Found
+{"error": "Not Found"}
+
+Фрагмент журнала сервера
+[2026-12-05T19:42:00.782Z] GET /api/products/1
+[2026-12-05T19:42:00.783Z] GET /api/products/999
+[2026-12-05T19:42:00.784Z] GET /api/products/abc
+[2026-12-05T19:42:00.785Z] GET /missing

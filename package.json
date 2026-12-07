@@ -1,0 +1,13 @@
+{
+  "name": "backend-labs-variant-3",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "lab1": "nodemon --watch lab1-http-server lab1-http-server/app.js",
+    "lab2": "nodemon --watch lab2-http-methods --ignore '**/access.log' lab2-http-methods/app.js",
+    "lab3": "nodemon --watch lab3-routing-params lab3-routing-params/app.js"
+  },
+  "dependencies": { "express": "5.2.1" },
+  "devDependencies": { "nodemon": "3.1.11" }
+}

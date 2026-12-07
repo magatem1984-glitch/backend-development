@@ -1,0 +1,27 @@
+GET /
+HTTP 200 OK
+Добро пожаловать на базовый сервер!
+
+GET /api/status
+HTTP 200 OK
+{"status": "ok", "uptime": 0.251815819}
+
+GET /api/info
+HTTP 200 OK
+{"author": "Student", "version": "1.0.0"}
+
+GET /api/users/5
+HTTP 200 OK
+{"message": "Информация о пользователе", "userId": "5"}
+
+GET /api/users/123
+HTTP 200 OK
+{"message": "Информация о пользователе", "userId": "123"}
+
+GET /api/users/ivan
+HTTP 200 OK
+{"message": "Информация о пользователе", "userId": "ivan"}
+
+GET /missing
+HTTP 404 Not Found
+{"error": "Not Found"}

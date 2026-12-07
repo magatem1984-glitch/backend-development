@@ -1,0 +1,16 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend-labs-variant-3@1.0.0 lab1
+> nodemon --watch lab1-http-server lab1-http-server/app.js
+
+[nodemon] 3.1.11
+[nodemon] to restart at any time, enter `rs`
+[nodemon] watching path(s): lab1-http-server/**/*
+[nodemon] watching extensions: js,mjs,cjs,json
+[nodemon] starting `node lab1-http-server/app.js`
+Сервер запущен на http://127.0.0.1:47821
+[2026-12-05T19:42:17.732Z] GET /api/info
+[nodemon] restarting due to changes...
+[nodemon] starting `node lab1-http-server/app.js`
+Сервер запущен на http://127.0.0.1:47821
+[2026-12-05T19:42:17.992Z] GET /api/info
