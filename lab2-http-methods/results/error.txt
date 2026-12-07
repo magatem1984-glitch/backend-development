@@ -1,0 +1,17 @@
+GET /products
+HTTP 500 Internal Server Error
+{"error": "Internal Server Error"}
+
+Фрагмент access.log при штатном запуске
+2026-12-05T19:42:01.165Z POST /products
+2026-12-05T19:42:01.167Z GET /products?limit=101
+2026-12-05T19:42:01.167Z GET /products/abc
+2026-12-05T19:42:01.168Z DELETE /products/5
+2026-12-05T19:42:01.169Z GET /products/5
+2026-12-05T19:42:01.170Z DELETE /products
+2026-12-05T19:42:01.170Z GET /products
+2026-12-05T19:42:01.171Z GET /missing
+
+Отдельный запуск с ACCESS_LOG, указывающим на каталог
+Сервер запущен на http://127.0.0.1:38249
+EISDIR: illegal operation on a directory, open '/workspace/scratch/7b8aed0720e5/.backend3'
