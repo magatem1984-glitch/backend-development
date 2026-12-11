@@ -322,3 +322,5 @@ curl -i -X POST http://127.0.0.1:3000/products \
 - [Express API](https://expressjs.com/en/5x/api.html)
 - [Обработка ошибок Express](https://expressjs.com/en/guide/error-handling.html)
 - [Запуск коллекций Newman](https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/)
+
+  [Ссылка на репозиторий](https://github.com/magatem1984-glitch/backend-development)
