@@ -1,0 +1,86 @@
+GET /products
+HTTP 200 OK
+{"count": 4, "page": 1, "limit": 10, "totalPages": 1, "items": [{"id": 1, "name": "Клавиатура", "price": 1800, "category": "периферия", "stock": 7}, {"id": 2, "name": "Мышь", "price": 950, "category": "периферия", "stock": 15}, {"id": 3, "name": "Кабель", "price": 350, "category": "аксессуары", "stock": 24}, {"id": 4, "name": "Адаптер", "price": 1200, "category": "аксессуары", "stock": 8}]}
+
+GET /products/2
+HTTP 200 OK
+{"id": 2, "name": "Мышь", "price": 950, "category": "периферия", "stock": 15}
+
+POST /products
+Запрос: {"name": "USB-хаб", "price": 1600, "stock": 9, "category": "аксессуары"}
+HTTP 201 Created
+{"id": 5, "name": "USB-хаб", "price": 1600, "stock": 9, "category": "аксессуары"}
+
+GET /products/5
+HTTP 200 OK
+{"id": 5, "name": "USB-хаб", "price": 1600, "stock": 9, "category": "аксессуары"}
+
+PUT /products/5
+Запрос: {"name": "USB-хаб", "price": 1500, "stock": 9, "category": "аксессуары"}
+HTTP 200 OK
+{"id": 5, "name": "USB-хаб", "price": 1500, "stock": 9, "category": "аксессуары"}
+
+PATCH /products/5
+Запрос: {"stock": 4}
+HTTP 200 OK
+{"id": 5, "name": "USB-хаб", "price": 1500, "stock": 4, "category": "аксессуары"}
+
+GET /products?search=а&sort=price&order=desc&page=2&limit=2
+HTTP 200 OK
+{"count": 4, "page": 2, "limit": 2, "totalPages": 2, "items": [{"id": 4, "name": "Адаптер", "price": 1200, "category": "аксессуары", "stock": 8}, {"id": 3, "name": "Кабель", "price": 350, "category": "аксессуары", "stock": 24}]}
+
+POST /products/bulk
+Запрос: [{"name": "Подставка", "price": 500, "stock": 9, "category": "аксессуары"}, {"name": "Накладка", "price": 100, "stock": 9, "category": "аксессуары"}]
+HTTP 201 Created
+[{"id": 6, "name": "Подставка", "price": 500, "stock": 9, "category": "аксессуары"}, {"id": 7, "name": "Накладка", "price": 100, "stock": 9, "category": "аксессуары"}]
+
+POST /products/bulk
+Запрос: [{"name": "USB-хаб", "price": 1600, "stock": 9, "category": "аксессуары"}, {"name": "USB-хаб", "price": -1, "stock": 9, "category": "аксессуары"}]
+HTTP 400 Bad Request
+{"error": "Элемент 2: price должен быть неотрицательным числом"}
+
+GET /products/stats
+HTTP 200 OK
+{"count": 7, "averagePrice": 914.2857142857143}
+
+GET /products/1/related
+HTTP 200 OK
+[{"id": 2, "name": "Мышь", "price": 950, "category": "периферия", "stock": 15}]
+
+POST /products
+Запрос: {"name": "Только имя"}
+HTTP 400 Bad Request
+{"error": "Поле price обязательно"}
+
+POST /products
+Запрос: {
+HTTP 400 Bad Request
+{"error": "Некорректный JSON"}
+
+GET /products?limit=101
+HTTP 400 Bad Request
+{"error": "Проверьте search, sort, order, page и limit (1–100)"}
+
+GET /products/abc
+HTTP 400 Bad Request
+{"error": "Некорректный ID"}
+
+DELETE /products/5
+HTTP 204 No Content
+(ответ без тела)
+
+GET /products/5
+HTTP 404 Not Found
+{"error": "Товар не найден"}
+
+DELETE /products
+HTTP 204 No Content
+(ответ без тела)
+
+GET /products
+HTTP 200 OK
+{"count": 0, "page": 1, "limit": 10, "totalPages": 0, "items": []}
+
+GET /missing
+HTTP 404 Not Found
+{"error": "Маршрут не найден"}

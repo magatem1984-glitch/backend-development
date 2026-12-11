@@ -1,0 +1,104 @@
+newman
+
+Лабораторная № 2 — HTTP-методы, вариант 3
+
+❏ variant
+↳ GET /products → 200
+  GET http://127.0.0.1:58379/products [200 OK, 647B, 51ms]
+  ✓  HTTP 200
+
+↳ GET /products/2 → 200
+  GET http://127.0.0.1:58379/products/2 [200 OK, 316B, 5ms]
+  ✓  HTTP 200
+
+↳ POST /products → 201
+  POST http://127.0.0.1:58379/products [201 Created, 348B, 10ms]
+  ✓  HTTP 201
+
+↳ GET /products/5 → 200
+  GET http://127.0.0.1:58379/products/5 [200 OK, 320B, 4ms]
+  ✓  HTTP 200
+
+↳ PUT /products/5 → 200
+  PUT http://127.0.0.1:58379/products/5 [200 OK, 320B, 5ms]
+  ✓  HTTP 200
+
+↳ PATCH /products/5 → 200
+  PATCH http://127.0.0.1:58379/products/5 [200 OK, 320B, 2ms]
+  ✓  HTTP 200
+
+↳ GET /products?search=а&sort=price&order=desc&page=2&limit=2 → 200
+  GET http://127.0.0.1:58379/products?search=%D0%B0&sort=price&order=desc&page=2&limit=2 [200 OK, 469B, 3ms]
+  ✓  HTTP 200
+
+↳ POST /products/bulk → 201
+  POST http://127.0.0.1:58379/products/bulk [201 Created, 426B, 3ms]
+  ✓  HTTP 201
+
+↳ POST /products/bulk → 400
+  POST http://127.0.0.1:58379/products/bulk [400 Bad Request, 346B, 3ms]
+  ✓  HTTP 400
+
+↳ GET /products/stats → 200
+  GET http://127.0.0.1:58379/products/stats [200 OK, 279B, 3ms]
+  ✓  HTTP 200
+
+↳ GET /products/1/related → 200
+  GET http://127.0.0.1:58379/products/1/related [200 OK, 318B, 2ms]
+  ✓  HTTP 200
+
+↳ POST /products → 400
+  POST http://127.0.0.1:58379/products [400 Bad Request, 293B, 2ms]
+  ✓  HTTP 400
+
+↳ POST /products → 400
+  POST http://127.0.0.1:58379/products [400 Bad Request, 285B, 2ms]
+  ✓  HTTP 400
+
+↳ GET /products?limit=101 → 400
+  GET http://127.0.0.1:58379/products?limit=101 [400 Bad Request, 319B, 2ms]
+  ✓  HTTP 400
+
+↳ GET /products/abc → 400
+  GET http://127.0.0.1:58379/products/abc [400 Bad Request, 283B, 1ms]
+  ✓  HTTP 400
+
+↳ DELETE /products/5 → 204
+  DELETE http://127.0.0.1:58379/products/5 [204 No Content, 134B, 2ms]
+  ✓  HTTP 204
+
+↳ GET /products/5 → 404
+  GET http://127.0.0.1:58379/products/5 [404 Not Found, 282B, 2ms]
+  ✓  HTTP 404
+
+↳ DELETE /products → 204
+  DELETE http://127.0.0.1:58379/products [204 No Content, 134B, 1ms]
+  ✓  HTTP 204
+
+↳ GET /products → 200
+  GET http://127.0.0.1:58379/products [200 OK, 292B, 2ms]
+  ✓  HTTP 200
+
+↳ GET /missing → 404
+  GET http://127.0.0.1:58379/missing [404 Not Found, 286B, 2ms]
+  ✓  HTTP 404
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               20 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               20 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               20 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 391ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 1.82kB (approx)                         │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 1ms, max: 51ms, s.d.: 10ms] │
+└──────────────────────────────────────────────────────────────┘
