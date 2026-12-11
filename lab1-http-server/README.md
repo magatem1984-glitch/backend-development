@@ -175,3 +175,5 @@ curl -i http://127.0.0.1:3000/api/products/999
 
 - [Маршрутизация Express](https://expressjs.com/en/guide/routing.html)
 - [Nodemon](https://nodemon.io/)
+## 8. Ссылка на репозиторий.
+- (https://github.com/magatem1984-glitch/backend-development)
