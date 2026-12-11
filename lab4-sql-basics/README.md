@@ -305,11 +305,11 @@ python3 demo.py
 
 В базе проверены связь товаров с категориями, выборки и изменение данных. Откат вернул значение, установленное предыдущей транзакцией, а проверка внешних ключей выдала ноль нарушений.
 
-[Ссылка на репозиторий](https://github.com/magatem1984-glitch/backend-development)
-
 ## 7. Источники
 
 - [Python sqlite3](https://docs.python.org/3/library/sqlite3.html)
 - [SQLite SELECT](https://www.sqlite.org/lang_select.html)
 - [SQLite Foreign Keys](https://www.sqlite.org/foreignkeys.html)
 - [SQLite Transactions](https://www.sqlite.org/lang_transaction.html)
+
+  [Ссылка на репозиторий](https://github.com/magatem1984-glitch/backend-development)
