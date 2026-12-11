@@ -1,0 +1,8 @@
+GET /products?sort=name
+HTTP 500 Internal Server Error
+{"error": "Internal Server Error"}
+
+Отдельный запуск с проверочным сбоем сортировки
+Сервер запущен на http://127.0.0.1:40935
+[2026-12-05T19:42:02.031Z] GET /products?sort=name IP=127.0.0.1
+Проверочный сбой сортировки

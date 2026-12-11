@@ -1,0 +1,81 @@
+GET /products
+HTTP 200 OK
+{"count": 4, "page": 1, "limit": 10, "totalPages": 1, "items": [{"id": 1, "name": "Клавиатура", "price": 1800, "stock": 7, "category": "периферия", "categoryId": 1, "brandId": 1}, {"id": 2, "name": "Мышь", "price": 950, "stock": 15, "category": "периферия", "categoryId": 1, "brandId": 2}, {"id": 3, "name": "Кабель", "price": 350, "stock": 24, "category": "аксессуары", "categoryId": 2, "brandId": 2}, {"id": 4, "name": "Адаптер", "price": 1200, "stock": 8, "category": "аксессуары", "categoryId": 2, "brandId": 1}]}
+
+GET /products/1
+HTTP 200 OK
+{"id": 1, "name": "Клавиатура", "price": 1800, "stock": 7, "category": "периферия", "categoryId": 1, "brandId": 1}
+
+GET /products/1/reviews
+HTTP 200 OK
+[{"id": 1, "productId": 1, "text": "Удобные клавиши", "rating": 5}]
+
+GET /products/2/reviews
+HTTP 200 OK
+[]
+
+GET /categories/периферия/products
+HTTP 200 OK
+{"count": 2, "page": 1, "limit": 10, "totalPages": 1, "items": [{"id": 1, "name": "Клавиатура", "price": 1800, "stock": 7, "category": "периферия", "categoryId": 1, "brandId": 1}, {"id": 2, "name": "Мышь", "price": 950, "stock": 15, "category": "периферия", "categoryId": 1, "brandId": 2}]}
+
+GET /products?search=а&sort=price&order=desc&page=1&limit=2
+HTTP 200 OK
+{"count": 3, "page": 1, "limit": 2, "totalPages": 2, "items": [{"id": 1, "name": "Клавиатура", "price": 1800, "stock": 7, "category": "периферия", "categoryId": 1, "brandId": 1}, {"id": 4, "name": "Адаптер", "price": 1200, "stock": 8, "category": "аксессуары", "categoryId": 2, "brandId": 1}]}
+
+GET /products?filter=category:аксессуары
+HTTP 200 OK
+{"count": 2, "page": 1, "limit": 10, "totalPages": 1, "items": [{"id": 3, "name": "Кабель", "price": 350, "stock": 24, "category": "аксессуары", "categoryId": 2, "brandId": 2}, {"id": 4, "name": "Адаптер", "price": 1200, "stock": 8, "category": "аксессуары", "categoryId": 2, "brandId": 1}]}
+
+GET /products?filter=price:950
+HTTP 200 OK
+{"count": 1, "page": 1, "limit": 10, "totalPages": 1, "items": [{"id": 2, "name": "Мышь", "price": 950, "stock": 15, "category": "периферия", "categoryId": 1, "brandId": 2}]}
+
+GET /categories/2/items?sort=price&order=desc&limit=1
+HTTP 200 OK
+{"count": 2, "page": 1, "limit": 1, "totalPages": 2, "items": [{"id": 4, "name": "Адаптер", "price": 1200, "stock": 8, "category": "аксессуары", "categoryId": 2, "brandId": 1}]}
+
+GET /categories/2/items/3
+HTTP 200 OK
+{"id": 3, "name": "Кабель", "price": 350, "stock": 24, "category": "аксессуары", "categoryId": 2, "brandId": 2}
+
+GET /users/1/posts/2/comments/3
+HTTP 200 OK
+{"id": 3, "userId": 1, "postId": 2, "text": "Спасибо за обзор"}
+
+GET /brands
+HTTP 200 OK
+[{"id": 1, "name": "Vector"}, {"id": 2, "name": "Nord"}]
+
+GET /products/stats
+HTTP 200 OK
+{"count": 4, "averagePrice": 1075, "minPrice": 350, "maxPrice": 1800}
+
+GET /products/abc
+HTTP 400 Bad Request
+{"error": "id: нужно положительное целое число"}
+
+GET /products/999
+HTTP 404 Not Found
+{"error": "Товар: запись не найдена"}
+
+GET /products?filter=weight:1
+HTTP 400 Bad Request
+{"error": "filter: поле:значение. Поля: category, price"}
+
+GET /products?limit=101
+HTTP 400 Bad Request
+{"error": "limit должен быть от 1 до 100"}
+
+GET /categories/1/items/3
+HTTP 404 Not Found
+{"error": "В категории нет этого товара"}
+
+GET /missing/route
+HTTP 404 Not Found
+{"error": "Маршрут не найден"}
+
+Фрагмент журнала сервера
+[2026-12-05T19:42:01.850Z] GET /products?filter=weight:1 IP=127.0.0.1
+[2026-12-05T19:42:01.851Z] GET /products?limit=101 IP=127.0.0.1
+[2026-12-05T19:42:01.852Z] GET /categories/1/items/3 IP=127.0.0.1
+[2026-12-05T19:42:01.852Z] GET /missing/route IP=127.0.0.1

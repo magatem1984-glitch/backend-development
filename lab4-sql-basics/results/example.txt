@@ -1,0 +1,60 @@
+$ python3 demo.py --example
+SQLite 3.53.1. Файл: /tmp/backend-lab4-qb1x11d0/lab4.sqlite
+
+CREATE TABLE cities (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  population INTEGER NOT NULL,
+  country TEXT NOT NULL,
+  area REAL NOT NULL
+);
+OK
+
+INSERT INTO cities VALUES
+  (1, 'Москва', 13000000, 'Россия', 2561),
+  (2, 'Санкт-Петербург', 5600000, 'Россия', 1439),
+  (3, 'Новосибирск', 1600000, 'Россия', 505),
+  (4, 'Екатеринбург', 1500000, 'Россия', 1112),
+  (5, 'Казань', 1250000, 'Россия', 425),
+  (6, 'Алматы', 2000000, 'Казахстан', 682);
+Изменено строк: 6
+
+SELECT * FROM cities ORDER BY id;
+id | name | population | country | area
+1 | Москва | 13000000 | Россия | 2561.0
+2 | Санкт-Петербург | 5600000 | Россия | 1439.0
+3 | Новосибирск | 1600000 | Россия | 505.0
+4 | Екатеринбург | 1500000 | Россия | 1112.0
+5 | Казань | 1250000 | Россия | 425.0
+6 | Алматы | 2000000 | Казахстан | 682.0
+
+SELECT * FROM cities WHERE population > 1500000 ORDER BY id;
+id | name | population | country | area
+1 | Москва | 13000000 | Россия | 2561.0
+2 | Санкт-Петербург | 5600000 | Россия | 1439.0
+3 | Новосибирск | 1600000 | Россия | 505.0
+6 | Алматы | 2000000 | Казахстан | 682.0
+
+SELECT * FROM cities ORDER BY population DESC LIMIT 3;
+id | name | population | country | area
+1 | Москва | 13000000 | Россия | 2561.0
+2 | Санкт-Петербург | 5600000 | Россия | 1439.0
+6 | Алматы | 2000000 | Казахстан | 682.0
+
+UPDATE cities SET population = 13500000 WHERE id = 1;
+Изменено строк: 1
+
+DELETE FROM cities WHERE id = 6;
+Изменено строк: 1
+
+SELECT * FROM cities ORDER BY id;
+id | name | population | country | area
+1 | Москва | 13500000 | Россия | 2561.0
+2 | Санкт-Петербург | 5600000 | Россия | 1439.0
+3 | Новосибирск | 1600000 | Россия | 505.0
+4 | Екатеринбург | 1500000 | Россия | 1112.0
+5 | Казань | 1250000 | Россия | 425.0
+
+SELECT country, COUNT(*) AS count FROM cities GROUP BY country;
+country | count
+Россия | 5

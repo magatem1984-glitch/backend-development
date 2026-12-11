@@ -1,0 +1,47 @@
+GET /cities
+HTTP 200 OK
+{"count": 5, "page": 1, "limit": 10, "totalPages": 1, "items": [{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}, {"id": 2, "name": "Санкт-Петербург", "population": 5600000, "country": "россия", "area": 1439}, {"id": 3, "name": "Новосибирск", "population": 1600000, "country": "россия", "area": 505}, {"id": 4, "name": "Екатеринбург", "population": 1500000, "country": "россия", "area": 1112}, {"id": 5, "name": "Казань", "population": 1250000, "country": "россия", "area": 425}], "cities": [{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}, {"id": 2, "name": "Санкт-Петербург", "population": 5600000, "country": "россия", "area": 1439}, {"id": 3, "name": "Новосибирск", "population": 1600000, "country": "россия", "area": 505}, {"id": 4, "name": "Екатеринбург", "population": 1500000, "country": "россия", "area": 1112}, {"id": 5, "name": "Казань", "population": 1250000, "country": "россия", "area": 425}]}
+
+GET /cities/1
+HTTP 200 OK
+{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}
+
+GET /cities/999
+HTTP 404 Not Found
+{"error": "Город: запись не найдена"}
+
+GET /cities/abc
+HTTP 400 Bad Request
+{"error": "id: нужно положительное целое число"}
+
+GET /cities/1/area
+HTTP 200 OK
+{"id": 1, "name": "Москва", "area": 2561}
+
+GET /countries/Россия/cities
+HTTP 200 OK
+{"count": 5, "cities": [{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}, {"id": 2, "name": "Санкт-Петербург", "population": 5600000, "country": "россия", "area": 1439}, {"id": 3, "name": "Новосибирск", "population": 1600000, "country": "россия", "area": 505}, {"id": 4, "name": "Екатеринбург", "population": 1500000, "country": "россия", "area": 1112}, {"id": 5, "name": "Казань", "population": 1250000, "country": "россия", "area": 425}]}
+
+GET /cities?search=Москва
+HTTP 200 OK
+{"count": 1, "page": 1, "limit": 10, "totalPages": 1, "items": [{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}], "cities": [{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}]}
+
+GET /cities?sort=population&order=desc
+HTTP 200 OK
+{"count": 5, "page": 1, "limit": 10, "totalPages": 1, "items": [{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}, {"id": 2, "name": "Санкт-Петербург", "population": 5600000, "country": "россия", "area": 1439}, {"id": 3, "name": "Новосибирск", "population": 1600000, "country": "россия", "area": 505}, {"id": 4, "name": "Екатеринбург", "population": 1500000, "country": "россия", "area": 1112}, {"id": 5, "name": "Казань", "population": 1250000, "country": "россия", "area": 425}], "cities": [{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}, {"id": 2, "name": "Санкт-Петербург", "population": 5600000, "country": "россия", "area": 1439}, {"id": 3, "name": "Новосибирск", "population": 1600000, "country": "россия", "area": 505}, {"id": 4, "name": "Екатеринбург", "population": 1500000, "country": "россия", "area": 1112}, {"id": 5, "name": "Казань", "population": 1250000, "country": "россия", "area": 425}]}
+
+GET /cities?page=1&limit=2
+HTTP 200 OK
+{"count": 5, "page": 1, "limit": 2, "totalPages": 3, "items": [{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}, {"id": 2, "name": "Санкт-Петербург", "population": 5600000, "country": "россия", "area": 1439}], "cities": [{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}, {"id": 2, "name": "Санкт-Петербург", "population": 5600000, "country": "россия", "area": 1439}]}
+
+GET /cities/1/details
+HTTP 200 OK
+{"city": {"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}, "districts": [{"id": 1, "name": "Центральный", "cityId": 1}, {"id": 2, "name": "Северный", "cityId": 1}], "attractions": ["Кремль", "Парк", "Музей"]}
+
+GET /countries/Россия/cities/1
+HTTP 200 OK
+{"id": 1, "name": "Москва", "population": 13000000, "country": "россия", "area": 2561}
+
+GET /anything-else
+HTTP 404 Not Found
+{"error": "Маршрут не найден"}
