@@ -347,3 +347,5 @@ curl -i 'http://127.0.0.1:3000/categories/1/items/3'
 - [Маршрутизация Express](https://expressjs.com/en/guide/routing.html)
 - [Обработка ошибок Express](https://expressjs.com/en/guide/error-handling.html)
 - [Nodemon](https://nodemon.io/)
+
+  [Ссылка на репозиторий](https://github.com/magatem1984-glitch/backend-development)
